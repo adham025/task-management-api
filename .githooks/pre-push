@@ -1,0 +1,14 @@
+#!/bin/sh
+#
+# Full local CI gate that runs BEFORE anything is pushed to the remote.
+# Runs typecheck -> lint -> tests -> build. If any step fails, the push is
+# aborted, so broken code never reaches GitHub.
+#
+# This is the local replacement for GitHub Actions: the full suite runs here,
+# on your machine, consuming zero GitHub CI minutes.
+
+set -e
+
+echo "▶ pre-push: running full local CI (typecheck + lint + test + build)"
+npm run ci
+echo "✓ pre-push: all checks passed — pushing"

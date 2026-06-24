@@ -279,6 +279,30 @@ npm run test:cov    # with coverage
 - **Unit tests** (no DB): auth/project/task services with a mocked repository, covering happy paths and the failure paths that matter — `400` validation, `401` auth, `403` ownership/role, `404` not-found — plus the shared `pagination`/`jwt`/`catchAsync` utilities.
 - **Integration test** (supertest): the full `register → login → protected route` flow, including the `401` and `403` paths and the privilege-escalation guard. It runs against a real Postgres if one is reachable and **skips gracefully** otherwise, so `npm test` stays green either way.
 
+## Local CI (git hooks)
+
+Quality gates run **locally** via git hooks (committed under `.githooks/`), so the
+full suite executes on your machine and consumes **zero** hosted-CI minutes. They
+activate automatically after `npm install` (a `prepare` script points
+`core.hooksPath` at `.githooks/`).
+
+| Hook         | Runs                                   | When            |
+| ------------ | -------------------------------------- | --------------- |
+| `pre-commit` | `typecheck` + `lint`                   | before a commit |
+| `pre-push`   | `typecheck` + `lint` + `test` + `build`| before a push   |
+
+Run the same full gate manually at any time:
+
+```bash
+npm run ci      # typecheck → lint → test → build
+```
+
+If hooks didn't activate (e.g. older clone), enable them once with:
+
+```bash
+git config core.hooksPath .githooks
+```
+
 ## Design decisions
 
 - **TypeORM migrations, never `synchronize`** — schema changes are explicit, reviewable, and safe for production.

@@ -1,0 +1,14 @@
+#!/bin/sh
+#
+# Fast local gate that runs BEFORE a commit is created.
+# Keeps the commit history clean by catching type and lint errors immediately.
+# (The heavier test+build suite runs in pre-push instead, to keep commits fast.)
+#
+# These checks run entirely on your machine — nothing is consumed on GitHub CI.
+
+set -e
+
+echo "▶ pre-commit: typecheck + lint"
+npm run typecheck
+npm run lint
+echo "✓ pre-commit checks passed"

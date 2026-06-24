@@ -21,7 +21,9 @@
     "migration:run": "typeorm-ts-node-commonjs migration:run -d src/config/data-source.ts",
     "migration:revert": "typeorm-ts-node-commonjs migration:revert -d src/config/data-source.ts",
     "seed": "ts-node src/seeds/seed.ts",
-    "export:postman": "ts-node scripts/export-postman.ts"
+    "export:postman": "ts-node scripts/export-postman.ts",
+    "ci": "npm run typecheck && npm run lint && npm test && npm run build",
+    "prepare": "git config core.hooksPath .githooks || exit 0"
   },
   "keywords": [
     "express",
